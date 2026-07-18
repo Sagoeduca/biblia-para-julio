@@ -238,6 +238,28 @@ footer {
   margin-bottom: 4px;
 }
 
+.imagen-historia {
+  margin: 6px 0 20px 0;
+  text-align: center;
+}
+
+.imagen-historia img {
+  max-width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 3px solid rgba(196, 181, 253, 0.4);
+  box-shadow: 0 0 24px rgba(76, 29, 149, 0.4);
+}
+
+.imagen-historia figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #a79bd1;
+}
+
 .historia-item {
   margin: 0 0 18px 0;
   padding-bottom: 4px;
@@ -270,5 +292,8 @@ footer {
   }
   #texto-versiculo {
     font-size: 1.2rem;
+  }
+  .imagen-historia img {
+    max-height: 220px;
   }
 }

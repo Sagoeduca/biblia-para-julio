@@ -4,25 +4,25 @@
 // ======================================================
 
 const CATEGORIAS = [
-  { id: "tristeza", label: "Tristeza", emoji: "😢" },
-  { id: "ansiedad_miedo", label: "Ansiedad o miedo", emoji: "😰" },
-  { id: "soledad", label: "Soledad", emoji: "🙁" },
-  { id: "enojo", label: "Enojo", emoji: "😠" },
-  { id: "culpa", label: "Culpa", emoji: "😔" },
-  { id: "duda", label: "Duda", emoji: "❓" },
-  { id: "gratitud", label: "Gratitud", emoji: "🙏" },
-  { id: "esperanza", label: "Esperanza", emoji: "🌅" },
-  { id: "cansancio_estres", label: "Cansancio o estrés", emoji: "😩" },
-  { id: "duelo_perdida", label: "Duelo o pérdida", emoji: "🕊️" },
-  { id: "alegria", label: "Alegría", emoji: "😄" },
-  { id: "paz_interior", label: "Paz interior", emoji: "☮️" },
-  { id: "amor", label: "Amor por ti mismo o por otros", emoji: "❤️" },
-  { id: "fe_fortalecida", label: "Fe fortalecida", emoji: "✝️" },
-  { id: "proyecto_nuevo", label: "Proyecto nuevo", emoji: "🌱" },
-  { id: "satisfaccion", label: "Satisfacción", emoji: "😊" },
-  { id: "adoracion", label: "Adoración", emoji: "🙌" },
-  { id: "celebracion", label: "Celebración", emoji: "🎉" },
-  { id: "emocion_futuro", label: "Emoción por el futuro", emoji: "✨" }
+  { id: "tristeza", label: "Tristeza", emoji: "😢", imagen: "images/historia_01.jpg" },
+  { id: "ansiedad_miedo", label: "Ansiedad o miedo", emoji: "😰", imagen: "images/historia_02.jpg" },
+  { id: "soledad", label: "Soledad", emoji: "🙁", imagen: "images/historia_03.jpg" },
+  { id: "enojo", label: "Enojo", emoji: "😠", imagen: "images/historia_04.jpg" },
+  { id: "culpa", label: "Culpa", emoji: "😔", imagen: "images/historia_05.jpg" },
+  { id: "duda", label: "Duda", emoji: "❓", imagen: "images/historia_06.jpg" },
+  { id: "gratitud", label: "Gratitud", emoji: "🙏", imagen: "images/historia_07.jpg" },
+  { id: "esperanza", label: "Esperanza", emoji: "🌅", imagen: "images/historia_08.jpg" },
+  { id: "cansancio_estres", label: "Cansancio o estrés", emoji: "😩", imagen: "images/historia_09.jpg" },
+  { id: "duelo_perdida", label: "Duelo o pérdida", emoji: "🕊️", imagen: "images/historia_10.jpg" },
+  { id: "alegria", label: "Alegría", emoji: "😄", imagen: "images/historia_11.jpg" },
+  { id: "paz_interior", label: "Paz interior", emoji: "☮️", imagen: "images/historia_12.jpg" },
+  { id: "amor", label: "Amor por ti mismo o por otros", emoji: "❤️", imagen: "images/historia_13.jpg" },
+  { id: "fe_fortalecida", label: "Fe fortalecida", emoji: "✝️", imagen: "images/historia_14.jpg" },
+  { id: "proyecto_nuevo", label: "Proyecto nuevo", emoji: "🌱", imagen: "images/historia_15.jpg" },
+  { id: "satisfaccion", label: "Satisfacción", emoji: "😊", imagen: "images/historia_16.jpg" },
+  { id: "adoracion", label: "Adoración", emoji: "🙌", imagen: "images/historia_17.jpg" },
+  { id: "celebracion", label: "Celebración", emoji: "🎉", imagen: "images/historia_18.jpg" },
+  { id: "emocion_futuro", label: "Emoción por el futuro", emoji: "✨", imagen: "images/historia_19.jpg" }
 ];
 
 // Versículos por categoría (Reina-Valera 1960), con interpretación cálida para Julio.
@@ -437,9 +437,20 @@ function actualizarHistorias(id) {
   }
   detalleHistorias.classList.remove("oculto");
   detalleHistorias.open = false;
-  contenedorHistorias.innerHTML = historias
+
+  const infoCategoria = CATEGORIAS.find((c) => c.id === id);
+  const imagenHtml = infoCategoria && infoCategoria.imagen
+    ? `<figure class="imagen-historia">
+         <img src="${infoCategoria.imagen}" alt="Ilustración para la categoría ${infoCategoria.label}" loading="lazy">
+         <figcaption>Ilustración: Gustave Doré</figcaption>
+       </figure>`
+    : "";
+
+  const historiasHtml = historias
     .map((h) => `<div class="historia-item"><h3>${h.titulo}</h3><p>${h.texto}</p></div>`)
     .join("");
+
+  contenedorHistorias.innerHTML = imagenHtml + historiasHtml;
 }
 
 function mostrarVersiculoGeneral() {
