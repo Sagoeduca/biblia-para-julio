@@ -189,9 +189,9 @@ footer {
 
 .foto-julio {
   display: block;
-  width: 65%;
-  max-width: 260px;
-  height: 140px;
+  width: 180px;
+  max-width: 45%;
+  height: 100px;
   object-fit: cover;
   border-radius: 14px;
   border: 3px solid rgba(196, 181, 253, 0.4);
