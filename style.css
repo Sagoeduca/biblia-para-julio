@@ -3,6 +3,10 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -12,22 +16,27 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
 }
 
 header {
   text-align: center;
-  padding: 30px 20px 10px 20px;
+  padding: 30px 16px 10px 16px;
 }
 
 header h1 {
-  font-size: 2.2rem;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
   margin: 0 0 8px 0;
   color: #d9c9ff;
   text-shadow: 0 0 18px rgba(147, 112, 219, 0.65);
 }
 
 .subtitulo {
-  font-size: 1.3rem;
+  font-size: clamp(1rem, 3vw, 1.3rem);
   margin: 0;
   color: #b9aee0;
 }
@@ -37,7 +46,7 @@ main {
   max-width: 700px;
   width: 100%;
   margin: 0 auto;
-  padding: 20px;
+  padding: 20px 16px;
 }
 
 footer {
@@ -54,15 +63,15 @@ footer {
 /* ---------- Pantalla de categorías ---------- */
 .grid-botones {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
   gap: 14px;
   margin-bottom: 30px;
 }
 
 .boton-categoria {
   font-family: inherit;
-  font-size: 1.15rem;
-  padding: 20px 16px;
+  font-size: clamp(1rem, 2.8vw, 1.15rem);
+  padding: 18px 14px;
   border: 1px solid rgba(196, 181, 253, 0.35);
   border-radius: 16px;
   background: linear-gradient(135deg, #4338ca, #6d28d9);
@@ -70,6 +79,7 @@ footer {
   cursor: pointer;
   box-shadow: 0 3px 10px rgba(76, 29, 149, 0.5);
   transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
 }
 
 .boton-categoria:hover,
@@ -83,7 +93,7 @@ footer {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(196, 181, 253, 0.3);
   border-radius: 16px;
-  padding: 20px;
+  padding: 20px 16px;
   text-align: center;
   backdrop-filter: blur(6px);
 }
@@ -116,7 +126,7 @@ footer {
 /* ---------- Botones generales ---------- */
 .boton-secundario {
   font-family: inherit;
-  font-size: 1.1rem;
+  font-size: clamp(0.95rem, 2.6vw, 1.1rem);
   padding: 14px 22px;
   border: 1px solid rgba(147, 197, 253, 0.4);
   border-radius: 14px;
@@ -125,6 +135,8 @@ footer {
   cursor: pointer;
   box-shadow: 0 3px 10px rgba(30, 58, 138, 0.5);
   transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  flex: 1 1 auto;
+  max-width: 100%;
 }
 
 .boton-secundario:hover,
@@ -140,20 +152,20 @@ footer {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(196, 181, 253, 0.35);
   border-radius: 20px;
-  padding: 30px 24px;
+  padding: 28px 18px;
   backdrop-filter: blur(6px);
   box-shadow: 0 0 40px rgba(76, 29, 149, 0.35);
 }
 
 #titulo-categoria {
-  font-size: 1.6rem;
+  font-size: clamp(1.25rem, 4vw, 1.6rem);
   color: #d9c9ff;
   margin-top: 0;
   text-shadow: 0 0 14px rgba(147, 112, 219, 0.6);
 }
 
 #texto-versiculo {
-  font-size: 1.4rem;
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
   line-height: 1.6;
   color: #f1edfb;
   margin: 20px 0;
@@ -162,7 +174,7 @@ footer {
 }
 
 #referencia-versiculo {
-  font-size: 1.2rem;
+  font-size: clamp(1.05rem, 3vw, 1.2rem);
   font-weight: bold;
   color: #93c5fd;
   margin-bottom: 24px;
@@ -175,12 +187,16 @@ footer {
   gap: 14px;
 }
 
+.botones-accion .boton-secundario {
+  min-width: 150px;
+}
+
 /* ---------- Carta de bienvenida ---------- */
 .carta-bienvenida {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(196, 181, 253, 0.3);
   border-radius: 18px;
-  padding: 26px 28px;
+  padding: 22px 20px;
   margin-bottom: 28px;
   text-align: left;
   backdrop-filter: blur(6px);
@@ -200,7 +216,7 @@ footer {
 }
 
 .carta-bienvenida p {
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 3vw, 1.1rem);
   line-height: 1.7;
   color: #ded6f7;
   margin: 0 0 14px 0;
@@ -296,16 +312,33 @@ footer {
 
 /* ---------- Pantallas pequeñas ---------- */
 @media (max-width: 480px) {
-  header h1 {
-    font-size: 1.7rem;
+  main {
+    padding: 16px 12px;
   }
-  .subtitulo {
-    font-size: 1.1rem;
+  .carta-bienvenida {
+    padding: 18px 16px;
   }
-  #texto-versiculo {
-    font-size: 1.2rem;
+  #pantalla-versiculo {
+    padding: 22px 14px;
+  }
+  .botones-accion {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .botones-accion .boton-secundario {
+    min-width: 0;
   }
   .imagen-historia img {
     max-height: 220px;
+  }
+  .foto-julio {
+    width: 140px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 340px) {
+  .grid-botones {
+    grid-template-columns: 1fr;
   }
 }
