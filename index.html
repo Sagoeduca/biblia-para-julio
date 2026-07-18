@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un Mensaje en Versículo para Ti, Julio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Un Mensaje en Versículo para Ti, Julio 💛</h1>
+  <p class="subtitulo">¿Cómo te sientes hoy?</p>
+</header>
+
+<main>
+
+  <section id="pantalla-categorias">
+    <section class="carta-bienvenida">
+      <p class="carta-firma">Para ti, Julio.</p>
+      <p>Este espacio nació como un regalo, pensado solo para ti: un lugar donde, sin importar cómo te sientas hoy, puedas encontrar la Palabra de Dios hablándote directo al corazón.</p>
+      <p>No estás solo, y nunca lo has estado. Dios ha caminado contigo en cada paso, y quiere seguir cerca de ti.</p>
+      <p>Que este espacio te ayude a crecer un poco más cada día en tu cercanía con Él, sabiendo que Su amor por ti nunca se va.</p>
+    </section>
+
+    <div id="grid-categorias" class="grid-botones">
+      <!-- Los botones de categorías se generan automáticamente con JavaScript -->
+    </div>
+
+    <div class="texto-libre">
+      <label for="texto-sentimiento">¿Prefieres contarlo con tus propias palabras?</label>
+      <textarea id="texto-sentimiento" placeholder="Escribe aquí cómo te sientes..."></textarea>
+      <button id="btn-buscar-texto" class="boton-secundario">Buscar mi versículo</button>
+    </div>
+  </section>
+
+  <section id="pantalla-versiculo" class="oculto">
+    <h2 id="titulo-categoria"></h2>
+    <blockquote id="texto-versiculo"></blockquote>
+    <p id="referencia-versiculo"></p>
+    <p id="interpretacion-versiculo" class="interpretacion oculto"></p>
+    <div class="botones-accion">
+      <button id="btn-otro" class="boton-secundario">Otro versículo</button>
+      <button id="btn-volver" class="boton-secundario">Volver a las categorías</button>
+    </div>
+    <details id="detalle-historias" class="detalle-historias oculto">
+      <summary>📖 Leer historias bíblicas relacionadas</summary>
+      <div id="contenedor-historias"></div>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <p>Hecho con cariño para ti</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
