@@ -384,6 +384,9 @@ const btnOtro = document.getElementById("btn-otro");
 const btnVolver = document.getElementById("btn-volver");
 const textoSentimiento = document.getElementById("texto-sentimiento");
 const btnBuscarTexto = document.getElementById("btn-buscar-texto");
+const pantallaDespedida = document.getElementById("pantalla-despedida");
+const btnCerrar1 = document.getElementById("btn-cerrar-1");
+const btnCerrar2 = document.getElementById("btn-cerrar-2");
 
 let categoriaActual = null;
 const indicesUsadosPorCategoria = {};
@@ -512,6 +515,15 @@ btnVolver.addEventListener("click", () => {
   pantallaCategorias.classList.remove("oculto");
   textoSentimiento.value = "";
 });
+
+function mostrarDespedida() {
+  pantallaCategorias.classList.add("oculto");
+  pantallaVersiculo.classList.add("oculto");
+  pantallaDespedida.classList.remove("oculto");
+}
+
+btnCerrar1.addEventListener("click", mostrarDespedida);
+btnCerrar2.addEventListener("click", mostrarDespedida);
 
 btnBuscarTexto.addEventListener("click", () => {
   const texto = textoSentimiento.value.trim();

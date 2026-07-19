@@ -60,6 +60,51 @@ footer {
   display: none;
 }
 
+/* ---------- Botón Cerrar y pantalla de despedida ---------- */
+.boton-cerrar {
+  display: block;
+  margin: 24px auto 0 auto;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 10px 20px;
+  border: 1px solid rgba(196, 181, 253, 0.3);
+  border-radius: 12px;
+  background: transparent;
+  color: #b9aee0;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.boton-cerrar:hover,
+.boton-cerrar:focus {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1edfb;
+}
+
+#pantalla-despedida {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(196, 181, 253, 0.35);
+  border-radius: 20px;
+  padding: 40px 24px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 40px rgba(76, 29, 149, 0.35);
+}
+
+.mensaje-despedida {
+  font-size: clamp(1.15rem, 4vw, 1.4rem);
+  line-height: 1.7;
+  color: #f1edfb;
+  font-style: italic;
+  margin: 0 0 18px 0;
+}
+
+.nota-cerrar {
+  font-size: 0.9rem;
+  color: #8f83b8;
+  margin: 0;
+}
+
 /* ---------- Pantalla de categorías ---------- */
 .grid-botones {
   display: grid;
